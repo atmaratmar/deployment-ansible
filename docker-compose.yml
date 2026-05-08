@@ -1,0 +1,8 @@
+services:
+  app:
+    build:
+      context: ../springboot-app
+    ports:
+      - "${APP_PORT}:${APP_PORT}"
+    environment:
+      - SERVER_PORT=${APP_PORT}

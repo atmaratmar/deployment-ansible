@@ -1,0 +1,13 @@
+---
+- hosts: local
+  tasks:
+    - name: Build Spring Boot app
+      command: mvn clean package
+      args:
+        chdir: ../springboot-app
+    - name: Create .env file
+      copy:
+        content: "APP_PORT={{ app_port }}\n"
+        dest: .env
+    - name: Run docker-compose up
+      command: docker-compose up -d
